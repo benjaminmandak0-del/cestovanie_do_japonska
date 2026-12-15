@@ -48,7 +48,6 @@ const facts = [
 
 const features = [
   { to: '/plan', title: 'Môj plán', description: 'denný itinerár cesty' },
-  { to: '/rozpocet', title: 'Rozpočet', description: 'prepočet JPY a EUR' },
   { to: '/checklist', title: 'Checklist', description: 'čo zbaliť a vybaviť' },
 ]
 
@@ -92,7 +91,6 @@ function goToGallery() {
 
       <div class="hero__content">
         <h1 class="display-5 fw-medium text-white">Cestovanie do Japonska</h1>
-        <p class="lead">Vyber si mestá, zostav plán, spočítaj rozpočet.</p>
         <div class="d-flex flex-wrap gap-2">
           <RouterLink to="/destinacie" class="btn btn-japan btn-lg">Pozrieť destinácie</RouterLink>
           <RouterLink to="/plan" class="btn btn-outline-light btn-lg">Začať plán</RouterLink>

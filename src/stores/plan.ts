@@ -1,40 +1,97 @@
 import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 
-const STORAGE_KEY = 'japan-plan-destinations'
+export interface PlanItem {
+  destinationId: string
+  days: number
+  note: string
+}
 
-function load(): string[] {
+interface StoredPlan {
+  items: PlanItem[]
+  startDate: string
+}
+
+const STORAGE_KEY = 'japan-plan-v2'
+
+function isPlanItem(value: unknown): value is PlanItem {
+  if (typeof value !== 'object' || value === null) return false
+  const v = value as Record<string, unknown>
+  return typeof v.destinationId === 'string' && typeof v.days === 'number' && typeof v.note === 'string'
+}
+
+function load(): StoredPlan {
+  const empty: StoredPlan = { items: [], startDate: '' }
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    const parsed: unknown = raw ? JSON.parse(raw) : []
-    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : []
+    if (!raw) return empty
+    const parsed: unknown = JSON.parse(raw)
+    if (typeof parsed !== 'object' || parsed === null) return empty
+    const p = parsed as Record<string, unknown>
+    return {
+      items: Array.isArray(p.items) ? p.items.filter(isPlanItem) : [],
+      startDate: typeof p.startDate === 'string' ? p.startDate : '',
+    }
   } catch {
-    return []
+    return empty
   }
 }
 
 export const usePlanStore = defineStore('plan', () => {
-  const ids = ref<string[]>(load())
+  const saved = load()
+  const items = ref<PlanItem[]>(saved.items)
+  const startDate = ref(saved.startDate)
 
-  const count = computed(() => ids.value.length)
+  const count = computed(() => items.value.length)
+  const totalDays = computed(() => items.value.reduce((sum, item) => sum + item.days, 0))
 
   function has(id: string): boolean {
-    return ids.value.includes(id)
+    return items.value.some((item) => item.destinationId === id)
+  }
+
+  function add(id: string) {
+    if (!has(id)) {
+      items.value.push({ destinationId: id, days: 2, note: '' })
+    }
+  }
+
+  function remove(id: string) {
+    items.value = items.value.filter((item) => item.destinationId !== id)
   }
 
   function toggle(id: string) {
     if (has(id)) {
-      ids.value = ids.value.filter((x) => x !== id)
+      remove(id)
     } else {
-      ids.value.push(id)
+      add(id)
     }
   }
 
+  function move(index: number, delta: number) {
+    const target = index + delta
+    if (target < 0 || target >= items.value.length) return
+    const list = [...items.value]
+    const moved = list[index]
+    const other = list[target]
+    if (!moved || !other) return
+    list[index] = other
+    list[target] = moved
+    items.value = list
+  }
+
+  function clear() {
+    items.value = []
+    startDate.value = ''
+  }
+
   watch(
-    ids,
-    (value) => {
+    [items, startDate],
+    () => {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(value))
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ items: items.value, startDate: startDate.value }),
+        )
       } catch {
         // ak je úložisko nedostupné, plán funguje ďalej len v pamäti
       }
@@ -42,5 +99,5 @@ export const usePlanStore = defineStore('plan', () => {
     { deep: true },
   )
 
-  return { ids, count, has, toggle }
+  return { items, startDate, count, totalDays, has, add, remove, toggle, move, clear }
 })

@@ -11,7 +11,6 @@ const links: NavLink[] = [
   { to: '/destinacie', label: 'Destinácie' },
   { to: '/galeria', label: 'Galéria' },
   { to: '/plan', label: 'Môj plán' },
-  { to: '/rozpocet', label: 'Rozpočet' },
   { to: '/checklist', label: 'Checklist' },
 ]
 

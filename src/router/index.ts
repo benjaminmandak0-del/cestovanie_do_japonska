@@ -10,7 +10,6 @@ const router = createRouter({
     { path: '/destinacie/:id', name: 'destination-detail', component: () => import('../views/DestinationDetailView.vue') },
     { path: '/galeria', name: 'gallery', component: () => import('../views/GalleryView.vue') },
     { path: '/plan', name: 'plan', component: () => import('../views/PlanView.vue') },
-    { path: '/rozpocet', name: 'budget', component: () => import('../views/BudgetView.vue') },
     { path: '/checklist', name: 'checklist', component: () => import('../views/ChecklistView.vue') },
   ],
   scrollBehavior: () => ({ top: 0 }),
