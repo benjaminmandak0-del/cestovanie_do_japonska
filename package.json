@@ -11,6 +11,8 @@
     "type-check": "vue-tsc --build"
   },
   "dependencies": {
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
     "pinia": "^4.1.0",
     "vue": "^3.5.42",
     "vue-router": "^5.6.1"

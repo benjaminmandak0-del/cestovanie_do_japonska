@@ -3,29 +3,38 @@
   --paper: #f7f5f0;
   --vermilion: #c8372d;
   --text: #22252b;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  color: var(--text);
-  background: var(--paper);
-  line-height: 1.6;
+
+  --bs-body-bg: var(--paper);
+  --bs-body-color: var(--text);
+  --bs-link-color: var(--vermilion);
+  --bs-link-hover-color: #a82c24;
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+h1,
+h2,
+h3 {
+  color: var(--ink);
 }
 
-body {
-  margin: 0;
+.btn-japan {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--vermilion);
+  --bs-btn-border-color: var(--vermilion);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #a82c24;
+  --bs-btn-hover-border-color: #a82c24;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #8f241d;
+  --bs-btn-active-border-color: #8f241d;
 }
 
-.page {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 2rem 1.25rem 4rem;
-}
-
-h1 {
-  margin-top: 0;
-  line-height: 1.2;
+.btn-ink {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: var(--ink);
+  --bs-btn-hover-color: var(--paper);
+  --bs-btn-hover-bg: var(--ink);
+  --bs-btn-hover-border-color: var(--ink);
+  --bs-btn-active-color: var(--paper);
+  --bs-btn-active-bg: var(--ink);
+  --bs-btn-active-border-color: var(--ink);
 }

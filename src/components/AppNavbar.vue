@@ -9,113 +9,66 @@ interface NavLink {
 const links: NavLink[] = [
   { to: '/', label: 'Domov' },
   { to: '/destinacie', label: 'Destinácie' },
+  { to: '/galeria', label: 'Galéria' },
   { to: '/plan', label: 'Môj plán' },
   { to: '/rozpocet', label: 'Rozpočet' },
   { to: '/checklist', label: 'Checklist' },
 ]
 
 const isOpen = ref(false)
+
+function closeMenu() {
+  isOpen.value = false
+}
 </script>
 
 <template>
-  <header class="navbar">
-    <div class="navbar__inner">
-      <RouterLink to="/" class="navbar__brand" @click="isOpen = false">Japonsko</RouterLink>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top app-navbar">
+    <div class="container">
+      <RouterLink class="navbar-brand" to="/" @click="closeMenu">Japonsko</RouterLink>
 
       <button
-        class="navbar__toggle"
+        class="navbar-toggler"
         type="button"
-        :aria-expanded="isOpen"
+        aria-controls="mainNav"
         aria-label="Menu"
+        :aria-expanded="isOpen"
         @click="isOpen = !isOpen"
       >
-        {{ isOpen ? 'Zavrieť' : 'Menu' }}
+        <span class="navbar-toggler-icon"></span>
       </button>
 
-      <nav class="navbar__links" :class="{ 'navbar__links--open': isOpen }">
-        <RouterLink v-for="link in links" :key="link.to" :to="link.to" @click="isOpen = false">
-          {{ link.label }}
-        </RouterLink>
-      </nav>
+      <div id="mainNav" class="collapse navbar-collapse" :class="{ show: isOpen }">
+        <ul class="navbar-nav ms-auto">
+          <li v-for="link in links" :key="link.to" class="nav-item">
+            <RouterLink class="nav-link" :to="link.to" @click="closeMenu">
+              {{ link.label }}
+            </RouterLink>
+          </li>
+        </ul>
+      </div>
     </div>
-  </header>
+  </nav>
 </template>
 
 <style scoped>
-.navbar {
-  background: var(--ink);
-  color: var(--paper);
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.app-navbar {
+  background-color: var(--ink);
 }
 
-.navbar__inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 1.25rem;
-  min-height: 3.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.navbar__brand {
+.navbar-brand {
   font-weight: 700;
-  font-size: 1.15rem;
   letter-spacing: 0.04em;
-  color: var(--paper);
-  text-decoration: none;
   border-left: 0.6rem solid var(--vermilion);
   padding-left: 0.6rem;
 }
 
-.navbar__links {
-  display: flex;
-  gap: 0.25rem;
-}
-
-.navbar__links a {
-  color: var(--paper);
-  text-decoration: none;
-  padding: 0.5rem 0.85rem;
+.nav-link {
   border-bottom: 2px solid transparent;
 }
 
-.navbar__links a:hover {
-  border-bottom-color: var(--paper);
-}
-
-.navbar__links a.router-link-exact-active {
+.nav-link.active {
+  color: #fff;
   border-bottom-color: var(--vermilion);
-}
-
-.navbar__toggle {
-  display: none;
-  background: none;
-  border: 1px solid var(--paper);
-  color: var(--paper);
-  padding: 0.35rem 0.8rem;
-  cursor: pointer;
-  font: inherit;
-}
-
-@media (max-width: 720px) {
-  .navbar__toggle {
-    display: block;
-  }
-
-  .navbar__links {
-    display: none;
-    flex-direction: column;
-    width: 100%;
-    padding-bottom: 0.75rem;
-  }
-
-  .navbar__links--open {
-    display: flex;
-  }
 }
 </style>

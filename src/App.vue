@@ -4,7 +4,7 @@ import AppNavbar from './components/AppNavbar.vue'
 
 <template>
   <AppNavbar />
-  <main class="page">
+  <main class="container py-4">
     <RouterView />
   </main>
 </template>
