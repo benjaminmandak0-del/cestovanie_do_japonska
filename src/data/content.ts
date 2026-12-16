@@ -8,7 +8,6 @@ export function getImage(fileName: string): string {
   return images[`../assets/images/${fileName}`] ?? ''
 }
 
-// ---------- Hero ----------
 export interface HeroSlide {
   id: string
   image: string
@@ -22,7 +21,6 @@ export const heroSlides: HeroSlide[] = [
   { id: 'osaka', image: 'hero-osaka.jpg', color: '#2f5d62' },
 ]
 
-// ---------- Destinácie ----------
 export interface Destination {
   id: string
   name: string
@@ -104,7 +102,6 @@ export const destinations: Destination[] = [
   },
 ]
 
-// ---------- Galéria ----------
 export interface GalleryItem {
   id: string
   title: string
@@ -128,8 +125,6 @@ export const galleryItems: GalleryItem[] = [
   { id: 'mijadzima', title: 'Mijadžima', city: 'ine', image: 'gallery-miyajima.jpg', color: '#c8372d' },
 ]
 
-
-// ---------- Kedy cestovať ----------
 export type SeasonKey = 'jar' | 'leto' | 'jesen' | 'zima'
 
 export interface Season {
