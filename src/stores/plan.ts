@@ -93,7 +93,6 @@ export const usePlanStore = defineStore('plan', () => {
           JSON.stringify({ items: items.value, startDate: startDate.value }),
         )
       } catch {
-        // ak je úložisko nedostupné, plán funguje ďalej len v pamäti
       }
     },
     { deep: true },
