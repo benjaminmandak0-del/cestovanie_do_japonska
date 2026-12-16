@@ -21,7 +21,6 @@ const filtered = computed(() =>
     : galleryItems.filter((item) => item.city === activeFilter.value),
 )
 
-// ---------- Zväčšený náhľad ----------
 const openId = ref<string | null>(null)
 
 const selectedIndex = computed(() => filtered.value.findIndex((item) => item.id === openId.value))
@@ -78,7 +77,6 @@ onUnmounted(() => window.removeEventListener('keydown', onKeydown))
       <GalleryImage v-for="item in filtered" :key="item.id" :item="item" @open="open" />
     </div>
 
-    <!-- Lightbox -->
     <div
       v-if="selected"
       class="lightbox"
