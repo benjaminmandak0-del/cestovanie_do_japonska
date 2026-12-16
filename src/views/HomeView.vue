@@ -10,7 +10,6 @@ import { usePlanStore } from '../stores/plan'
 const router = useRouter()
 const plan = usePlanStore()
 
-// ---------- Hero ----------
 const current = ref(0)
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -39,7 +38,6 @@ function startTimer() {
 onMounted(startTimer)
 onUnmounted(stopTimer)
 
-// ---------- Gyors tények és linkek ----------
 const facts = [
   { icon: 'bi-cash-coin', label: 'Mena', value: 'Jen (JPY)' },
   { icon: 'bi-clock', label: 'Časový posun', value: '+7 alebo +8 h' },
@@ -51,10 +49,8 @@ const features = [
   { to: '/checklist', title: 'Checklist', description: 'čo zbaliť a vybaviť' },
 ]
 
-// ---------- Vybrané destinácie ----------
 const featured = destinations.slice(0, 3)
 
-// ---------- Fráza dňa ----------
 const phrases = [
   { japanese: 'ありがとう', romaji: 'Arigatō', slovak: 'Ďakujem' },
   { japanese: 'こんにちは', romaji: 'Konnichiwa', slovak: 'Dobrý deň' },
@@ -71,11 +67,9 @@ function nextPhrase() {
   phraseIndex.value = (phraseIndex.value + 1) % phrases.length
 }
 
-// ---------- Kedy cestovať ----------
 const selectedSeason = ref<SeasonKey>('jar')
 const currentSeason = computed(() => seasons.find((s) => s.key === selectedSeason.value) ?? seasons[0]!)
 
-// ---------- Galéria ----------
 const featuredGallery = galleryItems.slice(0, 5)
 
 function goToGallery() {
@@ -85,7 +79,6 @@ function goToGallery() {
 
 <template>
   <div>
-    <!-- Hero -->
     <section class="hero rounded-3 overflow-hidden" :style="heroStyle" @mouseenter="stopTimer" @mouseleave="startTimer">
       <div class="hero__overlay"></div>
 
@@ -117,7 +110,6 @@ function goToGallery() {
       </div>
     </section>
 
-    <!-- Gyors tények -->
     <section class="row g-3 my-4">
       <div v-for="fact in facts" :key="fact.label" class="col-12 col-md-4 d-flex align-items-center gap-3">
         <i class="bi fs-3 text-danger" :class="fact.icon"></i>
@@ -128,7 +120,6 @@ function goToGallery() {
       </div>
     </section>
 
-    <!-- Destinácie -->
     <section class="mb-5">
       <div class="d-flex justify-content-between align-items-baseline mb-3">
         <h2 class="h3 mb-0">Vybrané destinácie</h2>
@@ -146,7 +137,6 @@ function goToGallery() {
       </div>
     </section>
 
-    <!-- Fráza dňa a Kedy cestovať -->
     <section class="row g-3 mb-5">
       <div class="col-12 col-md-6">
         <div class="card h-100">
@@ -189,7 +179,6 @@ function goToGallery() {
       </div>
     </section>
 
-    <!-- Galéria -->
     <section class="mb-5">
       <div class="d-flex justify-content-between align-items-baseline mb-3">
         <h2 class="h3 mb-0">Galéria</h2>
@@ -207,7 +196,6 @@ function goToGallery() {
       </div>
     </section>
 
-    <!-- Funkciók -->
     <section class="mb-4">
       <h2 class="h3 mb-3">Čo nájdeš na stránke</h2>
       <div class="list-group">
